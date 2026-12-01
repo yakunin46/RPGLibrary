@@ -61,7 +61,7 @@ namespace RPGLibrary
         {
             item.x = x;
             item.y = y;
-            listOfItems.Add(item);
+            
         }
 
         /// <summary>

@@ -8,11 +8,7 @@ namespace RPG
 {
     /// <summary>
     /// Задание: 
-    /// Сделать, чтобы пустое окно Winforms создавалось программно из движка,
-    /// и запускался цикл обработки событий.
-    /// Лучше это делать в отдельном классе Graphics со статическими методами.
-    /// То есть инициализируем графику - создается окно.
-    /// Запуск - обрабатываются события.
+    /// Сделать так, чтобы игра отрисовывалась в WinForms
     /// </summary>
     class Program
     {
@@ -55,11 +51,11 @@ namespace RPG
                 for (int j = 0; j < width; j++)
                     cellMatrix[i, j] = Cell.WALL;
 
-            for (int i = 1; i < 5; i++)
+            for (int i = 1; i < 6; i++)
                 for (int j = 1; j < 5; j++)
                     cellMatrix[i, j] = Cell.EMPTY;
 
-            for (int i = 6; i < 9; i++)
+            for (int i = 4; i < 9; i++)
                 for (int j = 5; j < 8; j++)
                     cellMatrix[i, j] = Cell.EMPTY;
 
@@ -83,7 +79,8 @@ namespace RPG
         {
             Atlas.Set(" #$W?");
 
-            Cell[,] cellMatrix = GenerateMatrix(10, 12);
+
+            Cell[,] cellMatrix = GenerateMatrix(10, 10);
             int[,] matrix = ConvertToNumbers(cellMatrix);
 
             Map map = new Map(matrix);
@@ -99,6 +96,8 @@ namespace RPG
 
             RPGEngine.SetMap(map);
             RPGEngine.SetPlayer(1, 1, 2);
+
+            ImageAtlas.Set(60, 60, "picture1.png");
 
             RPGEngine.Run();
         }

@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Text;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
 
 namespace RPGLibrary
 {
@@ -12,17 +14,17 @@ namespace RPGLibrary
         /// <summary>
         /// Экземпляр карты
         /// </summary>
-        static Map map = new Map(new int [2, 2]);
+        private static Map map = new Map(new int [2, 2]);
 
         /// <summary>
         /// Экземпляр игрока
         /// </summary>
-        public static Player player = new Player(1, 1);
+        private static Player player = new Player(1, 1);
 
         /// <summary>
         /// Меняет карту
         /// </summary>
-        /// <param name="map"></param>
+        /// <param name="map">Карта</param>
         public static void SetMap(Map map)
         {
             RPGEngine.map = map;
@@ -45,7 +47,7 @@ namespace RPGLibrary
         /// </summary>
         /// <param name="x">Новое положение игрока по оси X</param>
         /// <param name="y">Новое положение игрока по оси Y</param>
-        public static void MovePlayer(int x, int y)
+        private static void MovePlayer(int x, int y)
         {
             player.x = x;
             player.y = y;
@@ -67,6 +69,21 @@ namespace RPGLibrary
                 MovePlayer(player.x, player.y - 1);
 
             if (inputKey.KeyChar == '4' && player.y < map.height - 2)
+                MovePlayer(player.x, player.y + 1);
+        }
+
+        private static void CheckKey(Keys KeyCode)
+        {
+            if (KeyCode == Keys.A && player.x > 1)
+                MovePlayer(player.x - 1, player.y);
+
+            if (KeyCode == Keys.D && player.x < map.width - 2)
+                MovePlayer(player.x + 1, player.y);
+
+            if (KeyCode == Keys.W && player.y > 1)
+                MovePlayer(player.x, player.y - 1);
+
+            if (KeyCode == Keys.S && player.y < map.height - 2)
                 MovePlayer(player.x, player.y + 1);
         }
 
@@ -92,35 +109,72 @@ namespace RPGLibrary
         }
 
         /// <summary>
+        /// Обработчик события: window.KeyDown (нажатие клавиши)
+        /// </summary>
+        /// <param name="sender">Источник события</param>
+        /// <param name="e">Аргументы события</param>
+        private static void KeyDown(object sender, KeyEventArgs e)
+        {
+            CheckKey(e.KeyCode);
+            ProcessCollisions(); 
+            RenderFrame();
+        }
+
+        /// <summary>
+        /// Готовит кадр и запускает его отрисовку на экране
+        /// </summary>
+        private static void RenderFrame()
+        {
+            Graphics.listOfSprites.Clear();
+
+            foreach (Enemy enemy in map.listOfEnemies)
+                Graphics.listOfSprites.Add(new Sprite(enemy.atlasNumber, enemy.x, enemy.y));
+
+            foreach (Item item in map.listOfItems)
+                Graphics.listOfSprites.Add(new Sprite(item.atlasNumber, item.x, item.y));
+
+            Graphics.listOfSprites.Add(new Sprite(player.atlasNumber, player.x, player.y));
+
+            Graphics.Update();
+        }
+
+
+        /// <summary>
         /// Запускает игру
         /// </summary>
         public static void Run()
         {
-            Graphics.Initialize();
+            int window_width = ImageAtlas.tile_w * map.width;
+            int window_height = ImageAtlas.tile_h * map.height;
+
+            Graphics.Initialize(window_width, window_height);
+            Graphics.SetScreen(map.grid);
+            Graphics.window.KeyDown += KeyDown!;
+            RenderFrame();
             Graphics.Run();
 
-            ConsoleKeyInfo inputKey;
-            Console.Clear();
-            Console.CursorVisible = false;
+            //ConsoleKeyInfo inputKey;
+            //Console.Clear();
+            //Console.CursorVisible = false;
 
-            while (true) 
-            {
-                Console.SetCursorPosition(0, 0);
-                map.Show();
+            //while (true)
+            //{
+            //    Console.SetCursorPosition(0, 0);
+            //    map.Show();
 
-                Console.SetCursorPosition(2 * player.x, player.y);
-                Console.Write(Atlas.Get(player.atlasNumber));
+            //    Console.SetCursorPosition(2 * player.x, player.y);
+            //    Console.Write(Atlas.Get(player.atlasNumber));
 
-                ProcessCollisions();
+            //    ProcessCollisions();
 
-                Console.SetCursorPosition(0, map.height);
-                Console.Write("1.Влево\n2.Вправо\n3.Вверх\n4.Вниз\n>\n");
-                player.PrintInventory();
+            //    Console.SetCursorPosition(0, map.height);
+            //    Console.Write("1.Влево\n2.Вправо\n3.Вверх\n4.Вниз\n>\n");
+            //    player.PrintInventory();
 
-                Console.SetCursorPosition(1, map.height + 4);
-                inputKey = Console.ReadKey();
-                CheckKey(inputKey);
-            }
+            //    Console.SetCursorPosition(1, map.height + 4);
+            //    inputKey = Console.ReadKey();
+            //    CheckKey(inputKey);
+            //}
         }
     }
 }

@@ -12,4 +12,18 @@
     <ProjectReference Include="..\RPGLibrary\RPGLibrary.csproj" />
   </ItemGroup>
 
+	<!-- Временное отключение папки images
+	<ItemGroup>
+		<Content Include="images\**\*">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	-->
+	
+	<ItemGroup>
+		<Content Include="picture1.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
 </Project>
