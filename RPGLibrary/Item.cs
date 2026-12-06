@@ -30,6 +30,9 @@ namespace RPGLibrary
         /// </summary>
         public int atlasNumber;
 
+        /// <summary>
+        /// Спрайт предмета
+        /// </summary>
         public Sprite sprite;
 
         /// <summary>

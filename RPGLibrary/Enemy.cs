@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Security.Policy;
 using System.Text;
 
 namespace RPGLibrary
@@ -40,6 +41,11 @@ namespace RPGLibrary
         public int atlasNumber;
 
         /// <summary>
+        /// Спрайт врага
+        /// </summary>
+        public Sprite sprite;
+
+        /// <summary>
         /// Создает врага
         /// </summary>
         /// <param name="x">координата x</param>
@@ -50,6 +56,7 @@ namespace RPGLibrary
             this.y = y;
             this.hp = hp;
             this.atlasNumber = atlasNumber;
+            sprite = new Sprite(atlasNumber, x, y);
         }
 
         /// <summary>

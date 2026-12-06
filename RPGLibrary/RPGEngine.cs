@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
+using System.Security.Policy;
 using System.Text;
 using static System.Runtime.CompilerServices.RuntimeHelpers;
 
@@ -40,6 +41,7 @@ namespace RPGLibrary
             player.x = x;
             player.y = y;
             player.atlasNumber = atlasNumber;
+            player.sprite = new Sprite(atlasNumber, x, y);
         }
 
         /// <summary>
@@ -51,6 +53,9 @@ namespace RPGLibrary
         {
             player.x = x;
             player.y = y;
+
+            player.sprite.grid_x = x;
+            player.sprite.grid_y = y;
         }
 
         /// <summary>
@@ -125,15 +130,15 @@ namespace RPGLibrary
         /// </summary>
         private static void RenderFrame()
         {
-            Graphics.listOfSprites.Clear();
+            Graphics.ClearSprites();
 
             foreach (Enemy enemy in map.listOfEnemies)
-                Graphics.listOfSprites.Add(new Sprite(enemy.atlasNumber, enemy.x, enemy.y));
+                Graphics.AddSprite(enemy.sprite);
 
             foreach (Item item in map.listOfItems)
-                Graphics.listOfSprites.Add(new Sprite(item.atlasNumber, item.x, item.y));
+                Graphics.AddSprite(item.sprite);
 
-            Graphics.listOfSprites.Add(new Sprite(player.atlasNumber, player.x, player.y));
+            Graphics.AddSprite(player.sprite);
 
             Graphics.Update();
         }

@@ -79,7 +79,6 @@ namespace RPG
         {
             Atlas.Set(" #$W?");
 
-
             Cell[,] cellMatrix = GenerateMatrix(10, 10);
             int[,] matrix = ConvertToNumbers(cellMatrix);
 

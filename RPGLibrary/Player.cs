@@ -41,6 +41,11 @@ namespace RPGLibrary
         public int defense = 50;
 
         /// <summary>
+        /// Спрайт игрока
+        /// </summary>
+        public Sprite sprite;
+
+        /// <summary>
         /// Инвентарь игрока
         /// </summary>
         List<Item> inventory;

@@ -21,7 +21,7 @@ namespace RPGLibrary
         /// <summary>
         /// Список спрайтов (изображения самостоятельных объектов)
         /// </summary>
-        public static List<Sprite> listOfSprites = new List<Sprite>();
+        private static List<Sprite> listOfSprites = new List<Sprite>();
 
         /// <summary>
         /// Форма
@@ -87,6 +87,23 @@ namespace RPGLibrary
 
             foreach (Sprite sprite in listOfSprites)
                 DrawTile(e.Graphics, sprite.atlasNumber, sprite.grid_x, sprite.grid_y);
+        }
+
+        /// <summary>
+        /// Добавляет спрайт в список
+        /// </summary>
+        /// <param name="sprite"></param>
+        public static void AddSprite(Sprite sprite)
+        {
+            listOfSprites.Add(sprite);
+        }
+
+        /// <summary>
+        /// Очищает список со спрайтами
+        /// </summary>
+        public static void ClearSprites()
+        {
+            listOfSprites.Clear();
         }
 
         /// <summary>

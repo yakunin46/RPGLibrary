@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Security.Policy;
 using System.Text;
 using System.Xml.Linq;
 
@@ -61,7 +62,8 @@ namespace RPGLibrary
         {
             item.x = x;
             item.y = y;
-            
+            item.sprite = new Sprite(item.atlasNumber, x, y);
+            listOfItems.Add(item);
         }
 
         /// <summary>
